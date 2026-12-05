@@ -209,61 +209,122 @@ function HeroIndex({ setRoute }) {
   );
 }
 
-/* Featured stories strip on home */
-function FeaturedStories({ setRoute }) {
-  const featured = ISSUE_HIGHLIGHTS.slice(0, 3);
+const SEASON_STORIES = [
+  {
+    title: "Cape Town: The Beautiful Complication",
+    kicker: "Travel · Escape",
+    dek: "Table Mountain and the Twelve Apostles catch the last of the evening light.",
+    photos: [{ file: "cape-town", page: 16, alt: "The Twelve Apostles mountain range at sunset" }],
+  },
+  {
+    title: "Time Together",
+    kicker: "Living · Community",
+    dek: "A gathering of friends, with tennis and conversation around the table.",
+    photos: [{ file: "time-together", page: 77, alt: "Friends gathered around a table with tennis racquets" }],
+  },
+  {
+    title: "48 Hours in Lagos",
+    kicker: "Travel · Dining",
+    dek: "Asian-inspired dishes and cocktails at Sora Lagos.",
+    photos: [{ file: "sora-lagos", credit: "Courtesy of Sora Restaurant", page: 31, alt: "A table of dishes and cocktails at Sora Lagos" }],
+  },
+  {
+    title: "Along the Cape",
+    kicker: "Travel · Cape Town",
+    dek: "Two stops from our Cape Town feature: the V&A Waterfront and the African penguins of False Bay.",
+    photos: [
+      { file: "cape-waterfront", page: 21, alt: "Cape Town’s V&A Waterfront beneath Table Mountain" },
+      { file: "false-bay", page: 20, alt: "African penguins on the shore of False Bay" },
+    ],
+  },
+  {
+    title: "A City Learns the Age of Its Trees",
+    kicker: "Travel · Bruges",
+    dek: "Tanja Vandermoere explores the historic trees and architecture along the Bruges ramparts.",
+    photos: [{ file: "bruges", credit: "Tanja Vandermoere", page: 54, alt: "Mature trees and historic ramparts beside the water in Bruges" }],
+  },
+  {
+    title: "The World in Our Suitcase",
+    kicker: "Travel · Essay",
+    dek: "Collins Nweke reflects on how 9/11 changed the way we travel.",
+    photos: [{ file: "suitcase", credit: "Joshua Woroniecki / Pexels", page: 42, alt: "A suitcase beneath orange arches in an airport terminal" }],
+  },
+];
+
+function SeasonStoryCard({ story, lead = false }) {
   return (
-    <section className="section container">
-      <div className="flex between" style={{ marginBottom: 56, alignItems: "flex-end", gap: 32, flexWrap: "wrap" }}>
+    <article className={`season-story${lead ? " season-story-lead" : ""}${story.photos.length > 1 ? " season-story-pair" : ""}`} id={story.photos[0].file}>
+      <div className="season-story-photos">
+        {story.photos.map(({ file, alt, page, credit }) => (
+          <figure className="season-story-photo" key={file}>
+            <img src={`/assets/eclat4/${file}.webp`} alt={alt} loading="lazy" />
+            <figcaption>
+              {credit && <span>{credit}</span>}
+              <span>ÉCLAT Issue {ISSUE.no} · p. {page}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div>
+        <div className="eyebrow">{story.kicker}</div>
+        <h3 className="art-title">{story.title}</h3>
+        <p className="art-meta">{story.dek}</p>
+      </div>
+    </article>
+  );
+}
+
+function FeaturedStories({ setRoute }) {
+  return (
+    <section className="section container issue-four-editorial" aria-labelledby="issue-four-editorial">
+      <style>{`
+        .issue-four-editorial .issue-four-layout {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: clamp(24px, 5vw, 72px) clamp(20px, 4vw, 64px);
+        }
+        .issue-four-editorial :is(.season-story-lead, .season-story-pair) {
+          grid-column: 1 / -1;
+        }
+        .issue-four-editorial .season-story-lead img {
+          aspect-ratio: 2 / 1;
+          object-fit: cover;
+        }
+        .issue-four-editorial .season-story-photo {
+          padding: 0;
+        }
+        .issue-four-editorial .season-story-photo figcaption {
+          position: static;
+          display: flex;
+          writing-mode: horizontal-tb;
+          justify-content: space-between;
+          padding-block: 7px;
+        }
+        .issue-four-editorial .season-story-photos {
+          gap: clamp(10px, 2vw, 24px);
+        }
+        @media (max-width: 640px) {
+          .issue-four-editorial .issue-four-layout {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .issue-four-editorial .season-story-lead img {
+            aspect-ratio: 4 / 3;
+          }
+        }
+      `}</style>
+      <div className="flex between" style={{ marginBottom: 40, alignItems: "flex-end", gap: 24, flexWrap: "wrap" }}>
         <div>
           <div className="eyebrow" style={{ marginBottom: 14 }}>The Magazine — Vol. {ISSUE.vol} N°{ISSUE.no}</div>
-          <h2 className="display h2" style={{ margin: 0, maxWidth: "16ch" }}>
-            Stories from this season's issue.
+          <h2 id="issue-four-editorial" className="display h2" style={{ margin: 0, maxWidth: "19ch" }}>
+            Stories from this season’s issue.
           </h2>
         </div>
         <button className="btn ghost" onClick={() => setRoute("magazine")}>All stories →</button>
       </div>
-
-      <div className="magazine-featured-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr", gap: 40 }}>
-        {/* Lead story */}
-        <Reveal>
-          <article className="art-card lift">
-            <div className="ph photo" style={{ aspectRatio: "4/5", "--bg-image": `url(${featured[0].img})` }} data-tag={featured[0].kicker} data-label="ÉCLAT ISSUE 3"></div>
-            <div>
-              <div className="eyebrow" style={{ marginBottom: 8 }}>{featured[0].kicker}</div>
-              <h3 className="art-title" style={{ fontSize: "clamp(28px, 2.4vw, 40px)" }}>{featured[0].title}</h3>
-              <div className="art-meta" style={{ marginTop: 16 }}>{featured[0].dek}</div>
-            </div>
-          </article>
-        </Reveal>
-
-        <div className="col gap-32">
-          {featured.slice(1, 3).map((s, i) => (
-            <Reveal key={s.title} delay={(i+1)*80}>
-              <article className="art-card lift" style={{ gridTemplateColumns: "1fr", display: "grid", gap: 14 }}>
-                <div className="ph photo" style={{ aspectRatio: "16/10", "--bg-image": `url(${s.img})` }} data-tag={s.kicker} data-label="ÉCLAT ISSUE 3"></div>
-                <div>
-                  <div className="eyebrow" style={{ marginBottom: 6 }}>{s.kicker}</div>
-                  <h3 className="art-title">{s.title}</h3>
-                  <div className="art-meta" style={{ marginTop: 10 }}>{s.dek}</div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="col gap-24">
-          <div className="mono" style={{ fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--mute)", paddingBottom: 12, borderBottom: "1px solid var(--line-strong)" }}>
-            Also in the issue
-          </div>
-          {ISSUE_HIGHLIGHTS.slice(3, 6).map((s, i) => (
-            <div key={s.title} style={{ paddingBlock: 14, borderBottom: "1px solid var(--line)" }}>
-              <div className="eyebrow" style={{ marginBottom: 6 }}>{s.kicker}</div>
-              <div className="art-title" style={{ fontSize: 18 }}>{s.title}</div>
-              <div className="art-meta" style={{ marginTop: 6 }}>{s.dek}</div>
-            </div>
-          ))}
-        </div>
+      <div className="issue-four-layout">
+        {SEASON_STORIES.map((story, index) => (
+          <SeasonStoryCard key={story.title} story={story} lead={index === 0} />
+        ))}
       </div>
     </section>
   );
@@ -372,79 +433,66 @@ function Manifesto({ printMode = false }) {
   );
 }
 
-/* Seasonal Thanksgiving theme — auto-expires Dec 1 2026. */
-const THANKSGIVING_ON = new Date() < new Date("2026-12-01");
+// The holiday banner ends at midnight Central on January 1.
+const HOLIDAY_END = Date.parse("2027-01-01T00:00:00-06:00");
 
-/* Bespoke SVG leaf silhouettes with authentic warm autumn colors to avoid vendor emoji color quirks (e.g. pink maple leaves on Windows) */
-function AutumnLeaf({ type, color, size = 22 }) {
-  if (type === "oak") {
-    return (
-      <svg viewBox="0 0 24 24" width={size} height={size} fill={color} aria-hidden="true" style={{ display: "block" }}>
-        <path d="M12 2c1.2 1 2 2.2 1.8 3.5 1.2.2 2.2 1.2 2 2.5 1.1.4 1.8 1.5 1.5 2.7 1 .6 1.5 1.8 1.1 3-.8 0-1.4.6-1.5 1.5 1 .8 1.1 2.2.3 3.1-.6.7-1.6.8-2.3.3-.4.8-1.3 1.3-2.2 1.1l-.7 2.3h-1.6l-.7-2.3c-.9.2-1.8-.3-2.2-1.1-.7.5-1.7.4-2.3-.3-.8-.9-.7-2.3.3-3.1-.1-.9-.7-1.5-1.5-1.5-.4-1.2.1-2.4 1.1-3-.3-1.2.4-2.3 1.5-2.7-.2-1.3.8-2.3 2-2.5-.2-1.3.6-2.5 1.8-3.5z" />
-      </svg>
-    );
-  }
-  if (type === "birch") {
-    return (
-      <svg viewBox="0 0 24 24" width={size} height={size} fill={color} aria-hidden="true" style={{ display: "block" }}>
-        <path d="M12 2C7 6 5 10 5 14.5 5 18.5 8 21.5 11 22v2h2v-2c3-.5 6-3.5 6-7.5C19 10 17 6 12 2zm0 3.2c3 3.5 4.8 6.8 4.8 9.3 0 2.2-1.8 4.5-4.8 5.1V5.2z" />
-      </svg>
-    );
-  }
-  // Default: maple leaf
+const HOLIDAY_SNOW = [
+  [3, 17, 12, -3], [7, 12, 17, -12], [11, 21, 15, -10],
+  [16, 14, 13, -9], [21, 11, 18, -4], [26, 18, 16, -14],
+  [33, 10, 19, -5], [40, 13, 17, -15], [59, 12, 15, -3],
+  [66, 10, 18, -10], [73, 21, 14, -7], [79, 13, 17, -15],
+  [84, 16, 13, -2], [90, 20, 16, -11], [95, 11, 12, -6],
+  [97, 15, 19, -14],
+]
+
+function HolidayBanner({ setRoute, snowPaused, onToggleSnow }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill={color} aria-hidden="true" style={{ display: "block" }}>
-      <path d="M12 2c.4 1.8.8 2.8 1.8 3.4 1-.8 2-1 2.8-.5-.3 1.2-.2 2.2.5 2.8 1.1-.3 2.1 0 2.7.9-.8.8-1 1.8-.4 2.8 1.1.2 1.8 1 1.8 2.1-.9.4-1.3 1.3-1 2.3-.9.1-1.6.7-1.9 1.6-1-.2-1.9.2-2.3 1.1-.6-.2-1.2 0-1.6.6l-.4 3.9h-1.6l-.4-3.9c-.4-.6-1-.8-1.6-.6-.4-.9-1.3-1.3-2.3-1.1-.3-.9-1-1.5-1.9-1.6.3-1-.1-1.9-1-2.3 0-1.1.7-1.9 1.8-2.1.6-1 .4-2-.4-2.8.6-.9 1.6-1.2 2.7-.9.7-.6.8-1.6.5-2.8.8-.5 1.8-.3 2.8.5 1-.6 1.4-1.6 1.8-3.4z" />
-    </svg>
-  );
-}
-
-const AUTUMN_LEAVES = [
-  { type: "maple", color: "#C85A17", size: 24, left: 6,  delay: 0,   duration: 9 },   // burnt orange
-  { type: "oak",   color: "#D48B28", size: 22, left: 18, delay: 1.3, duration: 11 },  // amber gold
-  { type: "birch", color: "#9E381C", size: 20, left: 30, delay: 2.6, duration: 10 },  // deep rust
-  { type: "maple", color: "#B5501B", size: 26, left: 42, delay: 3.9, duration: 12 },  // terracotta
-  { type: "birch", color: "#E09C32", size: 19, left: 54, delay: 5.2, duration: 9 },   // harvest gold
-  { type: "oak",   color: "#A2481A", size: 23, left: 66, delay: 6.5, duration: 11 },  // cinnamon
-  { type: "maple", color: "#8B2E1E", size: 25, left: 78, delay: 7.8, duration: 10 },  // burgundy
-  { type: "birch", color: "#C46822", size: 21, left: 90, delay: 9.1, duration: 12 },  // spiced amber
-];
-
-function ThanksgivingBanner({ setRoute }) {
-  return (
-    <>
-      <div className="thanks-banner">
-        <span className="thanks-banner-text">
-          🦃 Happy Thanksgiving from LaDidiér — gather, give thanks &amp; read the new issue.
-        </span>
-        <button className="thanks-banner-link" onClick={() => setRoute("magazine")}>Read Issue 4 →</button>
-      </div>
-      <div className="thanks-leaves" aria-hidden="true">
-        {AUTUMN_LEAVES.map((leaf, i) => (
-          <span
-            key={i}
-            style={{
-              left: `${leaf.left}%`,
-              animationDelay: `${leaf.delay}s`,
-              animationDuration: `${leaf.duration}s`,
-            }}
-          >
-            <AutumnLeaf type={leaf.type} color={leaf.color} size={leaf.size} />
-          </span>
-        ))}
-      </div>
-    </>
+    <div className="holiday-banner">
+      <span>Happy holidays from LaDidiér</span>
+      <button className="holiday-banner-link" onClick={() => setRoute("stores")}>Explore the shops</button>
+      <button className="holiday-banner-link holiday-snow-toggle" type="button" onClick={onToggleSnow}>
+        {snowPaused ? "Resume snow" : "Pause snow"}
+      </button>
+    </div>
   );
 }
 
 function HomePage({ setRoute, heroVariant, printMode = false }) {
-  const thanks = THANKSGIVING_ON && !printMode;
-  return (
-    <div className={`page-fade${thanks ? " thanksgiving" : ""}`}>
-      {thanks && <ThanksgivingBanner setRoute={setRoute} />}
+  const [snowPaused, setSnowPaused] = useState(false);
+  const holiday = !printMode && Date.now() < HOLIDAY_END;
+  const hero = (
+    <>
       {heroVariant === "manifest" && <HeroManifest setRoute={setRoute} />}
-      {heroVariant === "split"    && <HeroSplit    setRoute={setRoute} />}
-      {heroVariant === "index"    && <HeroIndex    setRoute={setRoute} />}
+      {heroVariant === "split" && <HeroSplit setRoute={setRoute} />}
+      {heroVariant === "index" && <HeroIndex setRoute={setRoute} />}
+    </>
+  );
+  return (
+    <div className={`page-fade${holiday ? " holiday-home" : ""}`}>
+      {holiday ? (
+        <>
+          <HolidayBanner
+            setRoute={setRoute}
+            snowPaused={snowPaused}
+            onToggleSnow={() => setSnowPaused((paused) => !paused)}
+          />
+          <div className="holiday-hero">
+            <div className="holiday-snow" data-paused={snowPaused} aria-hidden="true">
+              {HOLIDAY_SNOW.map(([left, size, duration, delay]) => (
+                <span className="holiday-snow__flake" key={left} style={{
+                  "--snow-x": `${left}%`,
+                  "--snow-size": `${size}px`,
+                  "--snow-duration": `${duration}s`,
+                  "--snow-delay": `${delay}s`,
+                }}>
+                  <span>❄</span>
+                </span>
+              ))}
+            </div>
+            {hero}
+          </div>
+        </>
+      ) : hero}
 
       <StoreMarquee />
       <TreasureIcon page="home" />
