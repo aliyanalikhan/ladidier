@@ -1794,20 +1794,6 @@ body::before {
   text-align: center;
 }
 
-.holiday-banner::before,
-.holiday-banner::after {
-  content: "❄" / "";
-  position: absolute;
-  inset-block-start: 50%;
-  transform: translateY(-50%);
-  color: #e8c992;
-  font-size: 15px;
-  pointer-events: none;
-}
-
-.holiday-banner::before { inset-inline-start: 14px; }
-.holiday-banner::after { inset-inline-end: 14px; }
-
 .holiday-banner-link {
   border: 0;
   padding: 2px 0;
@@ -1820,10 +1806,85 @@ body::before {
   cursor: pointer;
 }
 
-.holiday-home .warmth {
-  background:
-    radial-gradient(ellipse at 21% 28%, #c79b5433, transparent 60%),
-    radial-gradient(ellipse at 88% 31%, #72365826, transparent 58%);
+.holiday-hero {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 58% 24%, #57374e 0%, #382337 54%, #1e1524 100%);
+}
+
+.holiday-hero :is(.hero-manifest, .hero-split, .hero-index) {
+  --bg: transparent;
+  --fg: #fff4e6;
+  --mute: #f3deca;
+  --gold: #f2c98e;
+  --gold-soft: #fff1d4;
+  --line: #9c7a8d;
+  color: var(--fg);
+}
+
+.holiday-hero .warmth {
+  background: radial-gradient(ellipse at 21% 28%, #c79b5424, transparent 60%);
+}
+
+.holiday-hero .btn {
+  border-color: #e5bb91;
+  color: #fff4e6;
+}
+
+.holiday-hero .btn.solid {
+  background: #f3d7ac;
+  color: #2e1d2c;
+}
+
+.holiday-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-snow__flake {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--snow-x);
+  height: 100%;
+  color: #ffdda8;
+  font-size: var(--snow-size);
+  line-height: 1;
+  animation: holidaySnowFall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+.holiday-snow__flake > span {
+  display: block;
+  animation: holidaySnowDrift 4s ease-in-out var(--snow-delay) infinite alternate;
+}
+
+.holiday-snow__flake:nth-child(even) > span {
+  animation-direction: alternate-reverse;
+}
+
+.holiday-snow[data-paused="true"] .holiday-snow__flake,
+.holiday-snow[data-paused="true"] .holiday-snow__flake > span {
+  animation-play-state: paused;
+}
+
+@keyframes holidaySnowFall {
+  0% { transform: translateY(-5%); opacity: 0; }
+  9%, 88% { opacity: .75; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes holidaySnowDrift {
+  from { transform: translateX(-8px) rotate(-30deg); }
+  to { transform: translateX(11px) rotate(65deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow,
+  .holiday-snow-toggle {
+    display: none;
+  }
 }
 
 .magazine-featured-grid,

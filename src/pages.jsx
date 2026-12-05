@@ -436,23 +436,63 @@ function Manifesto({ printMode = false }) {
 // The holiday banner ends at midnight Central on January 1.
 const HOLIDAY_END = Date.parse("2027-01-01T00:00:00-06:00");
 
-function HolidayBanner({ setRoute }) {
+const HOLIDAY_SNOW = [
+  [3, 17, 12, -3], [7, 12, 17, -12], [11, 21, 15, -10],
+  [16, 14, 13, -9], [21, 11, 18, -4], [26, 18, 16, -14],
+  [33, 10, 19, -5], [40, 13, 17, -15], [59, 12, 15, -3],
+  [66, 10, 18, -10], [73, 21, 14, -7], [79, 13, 17, -15],
+  [84, 16, 13, -2], [90, 20, 16, -11], [95, 11, 12, -6],
+  [97, 15, 19, -14],
+]
+
+function HolidayBanner({ setRoute, snowPaused, onToggleSnow }) {
   return (
     <div className="holiday-banner">
       <span>Happy holidays from LaDidiér</span>
       <button className="holiday-banner-link" onClick={() => setRoute("stores")}>Explore the shops</button>
+      <button className="holiday-banner-link holiday-snow-toggle" type="button" onClick={onToggleSnow}>
+        {snowPaused ? "Resume snow" : "Pause snow"}
+      </button>
     </div>
   );
 }
 
 function HomePage({ setRoute, heroVariant, printMode = false }) {
+  const [snowPaused, setSnowPaused] = useState(false);
   const holiday = !printMode && Date.now() < HOLIDAY_END;
+  const hero = (
+    <>
+      {heroVariant === "manifest" && <HeroManifest setRoute={setRoute} />}
+      {heroVariant === "split" && <HeroSplit setRoute={setRoute} />}
+      {heroVariant === "index" && <HeroIndex setRoute={setRoute} />}
+    </>
+  );
   return (
     <div className={`page-fade${holiday ? " holiday-home" : ""}`}>
-      {holiday && <HolidayBanner setRoute={setRoute} />}
-      {heroVariant === "manifest" && <HeroManifest setRoute={setRoute} />}
-      {heroVariant === "split"    && <HeroSplit    setRoute={setRoute} />}
-      {heroVariant === "index"    && <HeroIndex    setRoute={setRoute} />}
+      {holiday ? (
+        <>
+          <HolidayBanner
+            setRoute={setRoute}
+            snowPaused={snowPaused}
+            onToggleSnow={() => setSnowPaused((paused) => !paused)}
+          />
+          <div className="holiday-hero">
+            <div className="holiday-snow" data-paused={snowPaused} aria-hidden="true">
+              {HOLIDAY_SNOW.map(([left, size, duration, delay]) => (
+                <span className="holiday-snow__flake" key={left} style={{
+                  "--snow-x": `${left}%`,
+                  "--snow-size": `${size}px`,
+                  "--snow-duration": `${duration}s`,
+                  "--snow-delay": `${delay}s`,
+                }}>
+                  <span>❄</span>
+                </span>
+              ))}
+            </div>
+            {hero}
+          </div>
+        </>
+      ) : hero}
 
       <StoreMarquee />
       <TreasureIcon page="home" />
