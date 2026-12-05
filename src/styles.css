@@ -1779,12 +1779,13 @@ body::before {
 
 /* Holiday accents for the homepage. */
 .holiday-banner {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
   align-items: center;
   justify-content: center;
-  padding: 12px 16px;
+  padding: 12px 40px;
   border-block: 1px solid #9a744a;
   background: linear-gradient(105deg, #281c31, #4a2a42 53%, #281c31);
   color: #fcf0db;
@@ -1792,6 +1793,20 @@ body::before {
   letter-spacing: .03em;
   text-align: center;
 }
+
+.holiday-banner::before,
+.holiday-banner::after {
+  content: "❄" / "";
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: #e8c992;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.holiday-banner::before { inset-inline-start: 14px; }
+.holiday-banner::after { inset-inline-end: 14px; }
 
 .holiday-banner-link {
   border: 0;
