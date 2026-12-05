@@ -1942,3 +1942,59 @@ body::before {
   line-height: 1.15;
   color: var(--fg);
 }
+
+/* Christmas palette across the holiday homepage. */
+body:has(.holiday-home) .nav {
+  background: rgba(255, 248, 233, .94);
+  border-bottom-color: #a77c48;
+  box-shadow: 0 3px 0 #243b30;
+}
+
+.holiday-home {
+  --bg: #fff8eb;
+  --bg-2: #f2e4cc;
+  --fg: #2d2028;
+  --mute: #685358;
+  --gold: #8c6339;
+  --gold-soft: #ab8051;
+  --line: #c7a778;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.holiday-home .holiday-hero {
+  background:
+    radial-gradient(ellipse at 0% 91%, #284033 0%, transparent 31%),
+    radial-gradient(ellipse at 100% 95%, #263d31 0%, transparent 32%),
+    radial-gradient(ellipse at 58% 24%, #57374e 0%, #382337 54%, #1e1524 100%);
+}
+
+.holiday-home .ticker {
+  --gold: #f0ce9b;
+  --mute: #f1e2ca;
+  background: #243b30;
+  color: #fff4e1;
+  border-block: 3px double #c6975b;
+}
+
+.holiday-home .issue-four-editorial .season-story-photo img {
+  outline: 1px solid #b99563;
+  outline-offset: -1px;
+}
+
+.holiday-home .issue-four-editorial .season-story {
+  border-top: 1px solid #c7a778;
+  padding-top: 12px;
+}
+
+body:has(.holiday-home) .foot {
+  --bg: #f2e4cc;
+  --bg-2: #eedec0;
+  --fg: #2d2028;
+  --mute: #685358;
+  --line: #c7a778;
+  background: #f2e4cc;
+  color: var(--fg);
+  border-top-color: #b99563;
+  box-shadow: inset 0 3px 0 #293f34;
+}
