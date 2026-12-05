@@ -1777,35 +1777,39 @@ body::before {
   line-height: 1.2;
 }
 
-/* ── Thanksgiving theme (home only; see THANKSGIVING_ON in pages.jsx) ── */
-.thanksgiving { --gold: #B5651D; --gold-soft: #D9A05B; --accent: #7A3B10; }
-.thanks-banner {
-  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: center;
-  padding: 10px 16px; font-size: 13px; letter-spacing: .02em; text-align: center;
-  background: linear-gradient(90deg, #7A3B10, #B5651D 50%, #7A3B10); color: #FFF4E0;
+/* Holiday accents for the homepage. */
+.holiday-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-block: 1px solid #9a744a;
+  background: linear-gradient(105deg, #281c31, #4a2a42 53%, #281c31);
+  color: #fcf0db;
+  font-size: 14px;
+  letter-spacing: .03em;
+  text-align: center;
 }
-.thanks-banner-link {
-  background: none; border: 0; border-bottom: 1px solid currentColor; color: inherit;
-  font: inherit; font-weight: 600; cursor: pointer; padding: 0;
+
+.holiday-banner-link {
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: #f4d5a4;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  cursor: pointer;
 }
-.thanksgiving .warmth {
-  background: radial-gradient(60% 60% at 30% 30%, rgba(217,125,40,.28), transparent 65%),
-              radial-gradient(50% 50% at 80% 50%, rgba(160,60,20,.18), transparent 70%);
+
+.holiday-home .warmth {
+  background:
+    radial-gradient(ellipse at 21% 28%, #c79b5433, transparent 60%),
+    radial-gradient(ellipse at 88% 31%, #72365826, transparent 58%);
 }
-.thanks-leaves { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
-.thanks-leaves span {
-  position: absolute; top: -40px;
-  display: inline-flex; align-items: center; justify-content: center;
-  opacity: .85;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
-  animation: leafFall linear infinite;
-}
-@keyframes leafFall {
-  0%   { transform: translateY(-40px) rotate(0deg) translateX(0); }
-  50%  { transform: translateY(55vh) rotate(180deg) translateX(30px); }
-  100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); }
-}
-@media (prefers-reduced-motion: reduce) { .thanks-leaves { display: none; } }
 
 .magazine-featured-grid,
 .season-story-grid {
